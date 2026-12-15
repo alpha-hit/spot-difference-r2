@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Postcards — Spot the Difference</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true"><span></span><span></span></div>
+    <div>
+      <h1>Twin Postcards</h1>
+      <p>6 bright scenes &middot; 42 differences &middot; click either picture</p>
+    </div>
+  </div>
+  <div class="scene-title">
+    <div id="scene-kicker">Postcard 1 of 6</div>
+    <div id="scene-name">Sunny Bakery Lane</div>
+  </div>
+  <div class="counter" aria-live="polite">
+    <div class="counter-big"><span id="found-count">0</span><span class="counter-of">/7 found</span></div>
+    <div id="remain-text">7 still hiding</div>
+    <div class="dots" id="dots" aria-hidden="true"></div>
+  </div>
+  <div class="stats">
+    <div><label>Time</label><strong id="timer">0:00</strong></div>
+    <div><label>Score</label><strong id="score">0</strong></div>
+    <div><label>Hints</label><strong id="hints">3</strong></div>
+  </div>
+</header>
+
+<main>
+  <section class="boards" id="boards">
+    <figure class="board">
+      <figcaption><span class="tag tag-a">POSTCARD A</span><span id="cap-a">the original</span></figcaption>
+      <div class="canvas-wrap" id="wrap-a">
+        <canvas id="canvas-a" width="800" height="600" aria-label="Original picture. Click where it differs from its twin."></canvas>
+        <div class="overlay" id="overlay-a"></div>
+      </div>
+    </figure>
+    <div class="versus" aria-hidden="true"><span id="versus-count">0</span><small>found</small></div>
+    <figure class="board">
+      <figcaption><span class="tag tag-b">POSTCARD B</span><span id="cap-b">the twin, with secrets</span></figcaption>
+      <div class="canvas-wrap" id="wrap-b">
+        <canvas id="canvas-b" width="800" height="600" aria-label="Twin picture. Click where it differs from the original."></canvas>
+        <div class="overlay" id="overlay-b"></div>
+      </div>
+    </figure>
+    <div class="win-card" id="win-card" hidden>
+      <div class="win-stars" id="win-stars">&#9733;&#9733;&#9733;</div>
+      <h2 id="win-title">Postcard complete!</h2>
+      <p id="win-text"></p>
+      <div class="win-actions">
+        <button id="win-next" class="primary">Next postcard &rarr;</button>
+        <button id="win-replay">Play it again</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="controls">
+    <button id="btn-hint" class="primary">&#128161; Hint <kbd>H</kbd></button>
+    <button id="btn-blink">&#128065; Hold to blink-compare <kbd>B</kbd></button>
+    <button id="btn-zoom">&#128269; Zoom lens <kbd>Z</kbd></button>
+    <button id="btn-sound">&#128266; Sound on</button>
+    <button id="btn-restart">&#8635; Restart scene</button>
+    <p class="toast" id="toast" aria-live="polite">Find all 7 differences. Wrong clicks are gentle &mdash; no time penalty.</p>
+  </section>
+
+  <nav class="scene-picker" id="scene-picker" aria-label="Choose a postcard"></nav>
+  <p class="keys">Keyboard: arrow keys move the ring, <kbd>Enter</kbd> marks a spot, <kbd>H</kbd> hint,
+     hold <kbd>B</kbd> blink-compare, <kbd>Z</kbd> zoom, <kbd>N</kbd> next postcard.
+     Progress is saved on this device.</p>
+</main>
+<script src="scenes.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
